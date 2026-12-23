@@ -147,7 +147,7 @@ h3 { font: 700 1.2rem/1.2 var(--body); letter-spacing: -.01em; }
 .h1-price { color: var(--green); display: block; }
 .lede { font-size: clamp(1.02rem, 1.5vw, 1.2rem); color: #c9cec9; max-width: 50ch; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .hero-top { grid-template-columns: max-content minmax(0, 1fr); gap: 44px; align-items: end; }
   .hero h1 { max-width: none; white-space: nowrap; }
   .hero h1 br { display: inline; }
@@ -159,9 +159,9 @@ h3 { font: 700 1.2rem/1.2 var(--body); letter-spacing: -.01em; }
 /* ---- the 3D booth: canvas on top, paint controls docked under it --------- */
 .stage { position: relative; margin-top: clamp(6px, 1.5vw, 14px); background: var(--ink); }
 .booth-view { position: relative; height: clamp(250px, 64vw, 440px); }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .stage { margin-top: -44px; }
-  .booth-view { height: clamp(380px, calc(100svh - 470px), 640px); }
+  .booth-view { height: clamp(340px, calc(100svh - 470px), 640px); }
 }
 #booth-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; }
 .booth-on #booth-canvas { opacity: 1; }
@@ -217,12 +217,12 @@ h3 { font: 700 1.2rem/1.2 var(--body); letter-spacing: -.01em; }
 .swatch-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 1.6em; font-weight: 600; }
 .swatch-now .mono { font-size: .78rem; color: var(--mute-d); letter-spacing: .04em; }
 .dock .link-btn { color: var(--on-dark); justify-self: start; }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .dock { padding: 14px 0; }
-  .dock-in { display: flex; align-items: center; gap: 12px 28px; min-height: 40px; }
+  .dock-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 40px; }
   .swatch-head { display: none; }
   .swatches { flex: none; }
-  .swatch-now { flex: 1 1 0; min-width: 0; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; line-height: 1.25; }
+  .swatch-now { flex: 1 1 190px; min-width: 0; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; line-height: 1.25; }
   .dock .link-btn { flex: none; white-space: nowrap; }
 }
 @media (max-width: 520px) {
