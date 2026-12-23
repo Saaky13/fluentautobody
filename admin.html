@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Console | Fluent Auto Body</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d0c">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0d0c'/%3E%3Cpath d='M20 14h28v9H30v8h14v9H30v12H20z' fill='%2334a65f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="console">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="brand-f">Fluent</span> <span>Console</span></a>
+    <span class="clock mono" id="clock"></span>
+    <a class="btn btn-line btn-sm" href="index.html">View site</a>
+    <button class="btn btn-primary btn-sm" id="new-job" type="button">+ New job</button>
+  </div>
+</header>
+
+<main class="wrap console-main">
+  <h1 class="sr">Fluent Auto Body shop console</h1>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel" role="tabpanel"></div>
+
+  <section class="notes">
+    <h2 class="h2-sm">How this console works</h2>
+    <p>This page and the public site read and write the same records. Advance a job here, then look up its code in “Track your paint job” on the site: the customer view moves with it.</p>
+    <p><strong>Storage:</strong> records live in this browser only. An estimate a customer builds on their own phone reaches the shop by email, Instagram DM or the connected form service, not this list, until the store is pointed at a server (see the README).</p>
+    <div class="note-actions">
+      <button class="btn btn-ghost btn-sm" id="reseed" type="button">Reload demo data</button>
+      <button class="btn btn-ghost btn-sm" id="clear" type="button">Clear everything</button>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ============================================================================
+   SHOP CONSOLE — layered on site.css
+   ========================================================================== */
+
+body.console { background: var(--paper); color: var(--ink); }
+.console .top .clock { margin-left: auto; font-size: .78rem; color: var(--mute-d); display: none; }
+.console .top .btn-line { margin-left: auto; }
+@media (min-width: 720px) { .console .top .clock { display: block; } .console .top .btn-line { margin-left: 0; } }
+.console-main { padding-top: 28px; padding-bottom: 72px; }
+
+/* ---- metrics ------------------------------------------------------------- */
+.metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-l); border: 1px solid var(--line-l); margin-bottom: 28px; }
+.metric { background: var(--card); padding: 18px 20px; }
+.metric b { display: block; font: 900 clamp(1.8rem, 4vw, 2.6rem)/1 var(--display); font-stretch: 125%; letter-spacing: -.02em; }
+.metric span { display: block; margin-top: 8px; font: 700 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute-l); }
+.metric.hot b { color: var(--green-lo); }
+@media (min-width: 820px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- tabs ---------------------------------------------------------------- */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; }
+.tab { padding: 12px 20px; border: 0; background: transparent; cursor: pointer; font: 800 .82rem/1 var(--display); font-stretch: 112%; letter-spacing: .04em; text-transform: uppercase; border-radius: 3px 3px 0 0; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--on-dark); }
+.tab i { font-style: normal; font-family: var(--mono); font-weight: 700; margin-left: 6px; opacity: .7; }
+
+/* ---- cards --------------------------------------------------------------- */
+.cards { display: grid; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line-l); border-radius: 4px; padding: 20px; display: grid; gap: 14px; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.card-top strong { font-size: 1.12rem; }
+.code { font: 700 .82rem/1 var(--mono); letter-spacing: .08em; background: var(--tape); padding: 6px 9px; }
+.when { margin-left: auto; font: 500 .76rem/1 var(--mono); color: var(--mute-l); }
+.pill { font: 700 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; border: 1.5px solid currentColor; }
+.pill.new { background: var(--green); border-color: var(--green); color: var(--ink); }
+.pill.contacted { color: #6b5a00; }
+.pill.quoted { color: #1c4f8f; }
+.pill.booked { color: var(--mute-l); }
+.pill.demo { color: var(--mute-l); border-style: dashed; }
+
+.facts { display: grid; gap: 8px 28px; font-size: .95rem; }
+.facts div { display: flex; gap: 10px; min-width: 0; }
+.facts dt { flex: none; width: 72px; font: 700 .68rem/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute-l); }
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.facts dd i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .35); margin-right: 7px; vertical-align: -1px; }
+.facts a { text-decoration-color: var(--green-lo); text-underline-offset: 3px; }
+@media (min-width: 720px) { .facts { grid-template-columns: 1fr 1fr; } }
+.quote-note { font-size: .92rem; padding: 10px 14px; background: var(--paper); border-left: 3px solid var(--ink); }
+.card .thumbs { margin: 0; }
+.card .thumb { width: 72px; height: 72px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line-l); }
+.actions .push { margin-left: auto; }
+.btn-danger { color: var(--red); border-color: transparent; background: transparent; }
+.btn-danger:hover { border-color: var(--red); }
+
+/* ---- job stage rail ------------------------------------------------------ */
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.stages li { padding-top: 10px; border-top: 6px solid var(--paper-2); font: 700 .64rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mute-l); }
+.stages li.done { border-color: var(--green); color: var(--ink); }
+.stages li.now { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 719px) { .stages li span { display: none; } .stages li.now span { display: block; white-space: nowrap; } }
+.last-note { font-size: .93rem; color: #2b302d; }
+.last-note time { font: 500 .74rem/1 var(--mono); color: var(--mute-l); margin-right: 8px; }
+
+.empty { padding: 44px 20px; text-align: center; background: var(--card); border: 1px dashed var(--line-l); border-radius: 4px; color: var(--mute-l); }
+.empty b { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: 4px; }
+
+.notes { margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--ink); max-width: 760px; }
+.notes p { margin-top: 12px; color: #2b302d; font-size: .95rem; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
