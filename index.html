@@ -109,122 +109,45 @@
 
 <!-- ============================ HERO ============================ -->
 <section class="hero dark">
-  <div class="wrap">
-    <p class="tape">Auto paint &amp; body · San Jose, CA</p>
-    <h1>Fresh paint in San&nbsp;Jose. <span class="h1-price">From&nbsp;$2,600.</span></h1>
-
-    <div class="hero-row">
-      <div class="hero-copy">
-        <p class="lede">
-          Full resprays, bodywork and custom jobs by Andrew at Fluent Auto Body.
-          Build your estimate in two minutes and get a firm number back in 1–2 business days.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#estimate">Build my estimate</a>
-          <a class="btn btn-line" href="https://www.instagram.com/fluent_autobody/" target="_blank" rel="noopener">Watch on Instagram</a>
-        </div>
-      </div>
-
-      <div class="swatch-panel" aria-label="Try a paint color">
-        <p class="swatch-head">Pick a color. Watch it go on.</p>
-        <div class="swatches" id="swatches" role="group" aria-label="Paint colors"></div>
-        <p class="swatch-now">
-          <span id="paint-name">In primer, masked and ready</span>
-          <span class="mono" id="paint-code"></span>
-        </p>
-        <button class="link-btn" id="use-color" type="button" hidden>Use this color in my estimate →</button>
+  <div class="wrap hero-top">
+    <div class="hero-head">
+      <p class="tape">Auto paint &amp; body · San Jose, CA</p>
+      <h1>Fresh paint <br>in San&nbsp;Jose. <span class="h1-price">From&nbsp;$2,600.</span></h1>
+    </div>
+    <div class="hero-copy">
+      <p class="lede">
+        Full resprays, bodywork and custom jobs by Andrew at Fluent Auto Body.
+        Build your estimate in two minutes and get a firm number back in 1–2 business days.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#estimate">Build my estimate</a>
+        <a class="btn btn-line" href="https://www.instagram.com/fluent_autobody/" target="_blank" rel="noopener">Watch on Instagram</a>
       </div>
     </div>
   </div>
 
-  <div class="stage">
-    <svg id="car" class="car" viewBox="0 70 1000 330" role="img" aria-label="A coupe in primer that gets sprayed in the paint color you pick">
-      <defs>
-        <path id="body-shape" d="M66 246 C58 232 62 212 84 200 C150 176 250 164 330 158 C372 128 420 100 470 94 C540 86 610 90 660 104 C730 124 790 146 842 152 L918 156 C936 158 944 172 942 196 C942 222 938 240 926 250 L846 252 A76 76 0 0 0 694 252 L311 252 A76 76 0 0 0 159 252 L80 252 Z"/>
-        <clipPath id="body-clip"><use href="#body-shape"/></clipPath>
-        <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
-          <stop offset=".32" stop-color="#fff" stop-opacity=".05"/>
-          <stop offset=".58" stop-color="#000" stop-opacity="0"/>
-          <stop offset="1" stop-color="#000" stop-opacity=".45"/>
-        </linearGradient>
-        <linearGradient id="wipe-grad" x1="0" x2="1">
-          <stop offset="0" stop-color="#fff"/>
-          <stop offset=".86" stop-color="#fff"/>
-          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="paint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="400">
-          <rect id="paint-wipe" x="-1200" y="0" width="1200" height="400" fill="url(#wipe-grad)"/>
-        </mask>
-        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3a4750"/>
-          <stop offset="1" stop-color="#0c1114"/>
-        </linearGradient>
-        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
-          <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="reflect-mask" maskUnits="userSpaceOnUse" x="0" y="316" width="1000" height="100">
-          <rect x="0" y="316" width="1000" height="100" fill="url(#fade)"/>
-        </mask>
-        <filter id="blur-mist" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
-        <filter id="blur-soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
-
-        <g id="wheel">
-          <circle r="64" fill="#0a0b0b"/>
-          <circle r="46" fill="#17191a" stroke="#565b5e" stroke-width="3"/>
-          <g stroke="#8b9195" stroke-width="7" stroke-linecap="round">
-            <path d="M0 -8 L0 -40"/><path d="M0 -8 L0 -40" transform="rotate(72)"/><path d="M0 -8 L0 -40" transform="rotate(144)"/>
-            <path d="M0 -8 L0 -40" transform="rotate(216)"/><path d="M0 -8 L0 -40" transform="rotate(288)"/>
-          </g>
-          <circle r="10" fill="#2a2d2f" stroke="#8b9195" stroke-width="2"/>
-        </g>
-      </defs>
-
-      <ellipse cx="500" cy="318" rx="430" ry="12" fill="#000" opacity=".6" filter="url(#blur-soft)"/>
-      <g mask="url(#reflect-mask)">
-        <g transform="matrix(1 0 0 -1 0 632)">
-          <use href="#car-all"/>
-          <use href="#wheel" x="235" y="252"/><use href="#wheel" x="770" y="252"/>
-        </g>
-      </g>
-      <g id="car-all">
-          <!-- wheel wells -->
-          <circle cx="235" cy="252" r="76" fill="#050606"/>
-          <circle cx="770" cy="252" r="76" fill="#050606"/>
-          <!-- paint: old coat underneath, new coat wiped in on top -->
-          <use href="#body-shape" class="coat-old"/>
-          <g mask="url(#paint-mask)"><use href="#body-shape" class="coat-new"/></g>
-          <!-- depth and gloss -->
-          <g clip-path="url(#body-clip)">
-            <rect class="gloss" x="40" y="80" width="920" height="180" fill="url(#gloss)"/>
-            <rect x="40" y="234" width="920" height="20" fill="#000" opacity=".28"/>
-            <path d="M66 238 L150 242 L158 254 L70 254 Z" fill="#000" opacity=".4"/>
-          </g>
-          <use href="#body-shape" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
-          <path class="shine" d="M104 205 C230 181 420 171 640 169 C760 169 860 167 928 171" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-          <!-- panel lines and handle -->
-          <path d="M344 164 C336 198 340 230 352 251 M626 158 C634 198 630 230 620 251" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.6"/>
-          <rect x="556" y="178" width="38" height="6" rx="3" fill="#000" opacity=".35"/>
-          <!-- glass -->
-          <path d="M354 157 C392 131 434 109 476 105 C520 100 560 99 594 101 L602 156 Z" fill="url(#glass)"/>
-          <path d="M616 102 C632 104 644 108 654 113 C702 128 752 143 800 153 L624 156 Z" fill="url(#glass)"/>
-          <path d="M372 150 C404 130 440 114 474 110" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
-          <!-- lights -->
-          <path class="lamp" d="M84 205 C106 195 134 189 164 187 L152 199 C130 201 106 207 90 213 Z" fill="#eaf4ff"/>
-          <path d="M906 164 L933 166 C939 172 942 182 942 191 L910 187 Z" fill="#d1202b"/>
-          <!-- masking paper and tape, peeled off once the color is on -->
-          <g class="masking">
-            <path d="M354 157 C392 131 434 109 476 105 C520 100 560 99 594 101 L602 156 Z" fill="#c8b48c" stroke="#ecd35c" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M616 102 C632 104 644 108 654 113 C702 128 752 143 800 153 L624 156 Z" fill="#c8b48c" stroke="#ecd35c" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M84 205 C106 195 134 189 164 187 L152 199 C130 201 106 207 90 213 Z" fill="#ecd35c" stroke="#ecd35c" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M906 164 L933 166 C939 172 942 182 942 191 L910 187 Z" fill="#ecd35c" stroke="#ecd35c" stroke-width="4" stroke-linejoin="round"/>
-            <rect x="556" y="176" width="38" height="10" rx="2" fill="#ecd35c"/>
-          </g>
-        </g>
-      <use href="#wheel" x="235" y="252"/><use href="#wheel" x="770" y="252"/>
-      <ellipse id="mist" class="mist" cx="-100" cy="175" rx="70" ry="120" filter="url(#blur-mist)"/>
-    </svg>
+  <div class="stage" id="booth">
+    <div class="booth-view" id="booth-view">
+      <canvas id="booth-canvas" role="img" aria-label="A 3D car in primer, masked for paint. Pick a color and it is sprayed on. Drag to spin the car."></canvas>
+      <div class="booth-load" id="booth-load" role="status">
+        <span>Rolling the car into the booth</span>
+        <i><b id="booth-bar"></b></i>
+      </div>
+      <p class="booth-hint" id="booth-hint" hidden>Drag to spin</p>
+      <p class="booth-stage-label" id="booth-label" hidden>Booth 01 · <span id="booth-state">Primer · masked</span></p>
+    </div>
+    <div class="dock" aria-label="Try a paint color">
+      <div class="wrap dock-in">
+        <p class="swatch-head">Pick a color. Watch it go on.</p>
+        <div class="swatches" id="swatches" role="group" aria-label="Paint colors"></div>
+        <div class="finishes" id="finishes" role="group" aria-label="Paint finish"></div>
+        <p class="swatch-now">
+          <span id="paint-name">In primer, masked and ready</span>
+          <span class="mono" id="paint-code">Pick a color</span>
+        </p>
+        <button class="link-btn" id="use-color" type="button" hidden>Use this color in my estimate →</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -536,6 +459,9 @@
     <span>© <span id="year">2026</span> Fluent Auto Body · San Jose, CA</span>
     <span>Auto paint · Car respray · Bodywork · Custom paint</span>
   </div>
+  <div class="wrap">
+    <p class="booth-credit">3D car: <a href="https://sketchfab.com/tangwang920" target="_blank" rel="noopener">“1999 Mitsubishi Lancer Evo VI GSR” by 007</a> on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, compressed and repainted.</p>
+  </div>
 </footer>
 
 <a class="mobile-cta" id="mobile-cta" href="#estimate">
@@ -549,5 +475,7 @@
 <script src="assets/js/hero.js"></script>
 <script src="assets/js/estimate.js"></script>
 <script src="assets/js/app.js"></script>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/build/three.module.min.js" } }</script>
+<script type="module" src="assets/js/booth.js"></script>
 </body>
 </html>

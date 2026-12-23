@@ -34,7 +34,7 @@ var Estimate = (function () {
 
   function paintText(p) { return p.code === "CUSTOM" ? p.name + " (custom)" : p.name + " · " + p.code; }
   function paintHex(text) {
-    for (var i = 0; i < PAINTS.length; i++) if (paintText(PAINTS[i]) === text) return PAINTS[i].hex;
+    for (var i = 0; i < PAINTS.length; i++) if (text.indexOf(paintText(PAINTS[i])) === 0) return PAINTS[i].hex;
     return null;
   }
 
@@ -301,8 +301,8 @@ var Estimate = (function () {
     $$("input[name=job]", form).forEach(function (i) { i.checked = i.value === key; });
     render();
   }
-  function setPaint(p) {
-    form.elements.paint.value = paintText(p);
+  function setPaint(p, finish) {
+    form.elements.paint.value = paintText(p) + (finish ? ", " + finish + " finish" : "");
     render();
   }
 

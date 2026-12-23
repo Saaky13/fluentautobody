@@ -24,8 +24,15 @@ Then open http://localhost:8124/.
 
 - `assets/js/config.js` is the only file to edit for content: shop details, prices, paint colors, which reels show, job stages.
 - `assets/js/store.js` is the only file that touches storage. Today it uses the browser's localStorage, so requests and jobs are per-browser. Swap the adapter for a hosted database (Supabase, Firebase) and both pages follow.
-- `assets/js/estimate.js` is the estimate builder, `hero.js` the paint preview, `app.js` the reels and tracker, `admin.js` the console.
+- `assets/js/estimate.js` is the estimate builder, `app.js` the reels and tracker, `admin.js` the console.
+- `assets/js/booth.js` is the 3D paint booth in the hero (three.js, vendored in `assets/vendor/three`). It loads `assets/models/evo-vi.glb`, lights it with booth light strips and sprays each picked color across the body in the paint shader. `hero.js` is the color and finish picker that drives it. Paint colors and finishes are in `config.js` (`PAINTS`, `FINISHES`).
+- To swap the car: compress a `.glb` with `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024`, point `MODEL` in `booth.js` at it, and make sure its body material is named `CarPaint` (or change that name in `booth.js`).
 - `assets/css/site.css` holds the design system; `admin.css` adds the console.
+
+## Credits
+
+- 3D car: "1999 Mitsubishi Lancer Evo VI GSR" by 007 (https://sketchfab.com/tangwang920), licensed CC BY 4.0 according to the file's own metadata. Compressed and repainted for this site. The credit also sits in the page footer, which the licence requires. Before a commercial launch, confirm the uploader had the right to license it, or replace it with a commissioned model or a 3D scan of a Fluent-painted car.
+- three.js (MIT), see `assets/vendor/three/LICENSE`.
 
 ## Before this goes in front of customers
 
