@@ -79,11 +79,17 @@ var PAINTS = [
   { name: "Black",              code: "202",    make: "Toyota",    hex: "#141516", finish: "gloss" }
 ];
 
-/* ---- finishes for the 3D booth: how rough, how metallic, how much clear --- */
+/* ---- "see your car in its next color" -------------------------------------
+   Address of the paint worker (see /worker and README), ending in /paint.
+   While this is empty the section stays hidden on the live site. */
+var PAINT_API = "";
+
+/* ---- finishes for the 3D booth: how rough, how metallic, how much clear ---
+   depth darkens the color a little so solid paint does not wash out under the lights. */
 var FINISHES = {
-  gloss:    { label: "Gloss",    rough: 0.42, metal: 0.0,  coat: 1.0 },
+  gloss:    { label: "Gloss",    rough: 0.42, metal: 0.0,  coat: 1.0, depth: 0.5 },
   metallic: { label: "Metallic", rough: 0.38, metal: 0.7,  coat: 1.0 },
-  matte:    { label: "Matte",    rough: 0.74, metal: 0.12, coat: 0.0 }
+  matte:    { label: "Matte",    rough: 0.74, metal: 0.12, coat: 0.0, depth: 0.42 }
 };
 
 /* ---- Instagram reels shown in "the work" section ------------------------- */

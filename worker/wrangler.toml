@@ -1,0 +1,17 @@
+name = "fluent-paint"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+MODEL = "flux-kontext"      # any name from MODELS in src/paint.js
+PER_VISITOR = "6"           # pictures one visitor can make per day
+PER_DAY = "100"             # pictures the whole site can make per day
+ORIGINS = "https://saaky13.github.io,https://fluentautobody.com,https://www.fluentautobody.com"
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]

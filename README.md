@@ -27,12 +27,31 @@ Then open http://localhost:8124/.
 - `assets/js/estimate.js` is the estimate builder, `app.js` the reels and tracker, `admin.js` the console.
 - `assets/js/booth.js` is the 3D paint booth in the hero (three.js, vendored in `assets/vendor/three`). It loads `assets/models/evo-vi.glb`, lights it with booth light strips and sprays each picked color across the body in the paint shader. `hero.js` is the color and finish picker that drives it. Paint colors and finishes are in `config.js` (`PAINTS`, `FINISHES`).
 - To swap the car: compress a `.glb` with `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024`, point `MODEL` in `booth.js` at it, and make sure its body material is named `CarPaint` (or change that name in `booth.js`).
+- `assets/js/tryon.js` is "See your car in its next color": the visitor adds a photo and an AI image model repaints the car. It talks to the small server in `worker/` (see below).
 - `assets/css/site.css` holds the design system; `admin.css` adds the console.
 
 ## Credits
 
 - 3D car: "1999 Mitsubishi Lancer Evo VI GSR" by 007 (https://sketchfab.com/tangwang920), licensed CC BY 4.0 according to the file's own metadata. Compressed and repainted for this site. The credit also sits in the page footer, which the licence requires. Before a commercial launch, confirm the uploader had the right to license it, or replace it with a commissioned model or a 3D scan of a Fluent-painted car.
 - three.js (MIT), see `assets/vendor/three/LICENSE`.
+
+## AI photo repaint
+
+`index.html` → Cloudflare Worker (`worker/`) → fal.ai image model → back to the page. The worker holds the API key, writes the prompt itself (visitors only choose a color and finish), only answers the site's own addresses, and stops at 6 pictures per visitor and 100 per day for the whole site. It does not store photos. fal.ai receives them, so check its data policy before launch.
+
+The section stays hidden on the live site until `PAINT_API` in `config.js` is set.
+
+**Compare the models.** With a fal.ai key, run `node worker/compare.mjs` from this folder. It repaints the photos in `_test/` (`black.jpg`, `silver.jpg`, `blue.jpg`; not in the repo) with every model in `worker/src/paint.js` and writes `_test/compare/index.html`.
+
+**Turn it on.** In `worker/`:
+
+1. `npx wrangler login`
+2. `npx wrangler secret put FAL_KEY` and paste the fal.ai key
+3. `npx wrangler deploy`, then put the address it prints, plus `/paint`, into `PAINT_API`
+
+The model and both daily limits are in `worker/wrangler.toml`. Also set a spending limit in the fal.ai account if it offers one.
+
+**Try it locally.** Run `npx wrangler dev --var ORIGINS:http://localhost:8124` in `worker/` with `FAL_KEY=...` in `worker/.dev.vars` (ignored by git). On localhost the page uses `http://localhost:8787/paint` by itself.
 
 ## Before this goes in front of customers
 

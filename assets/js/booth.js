@@ -228,7 +228,7 @@ function start() {
 
   function paint(hex, fin, instant, done) {
     if (anim) { anim = null; commit(); }
-    U.uTo.value.set(hex);
+    U.uTo.value.set(hex).multiplyScalar(fin.depth || 1);
     U.uFinTo.value.set(fin.rough, fin.metal, fin.coat);
     mist.forEach(function (s) { s.material.color.set(hex); });
     if (instant || reduced) {

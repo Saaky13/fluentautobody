@@ -153,17 +153,21 @@ var Estimate = (function () {
     render();
   }
 
-  $("#photo-input").addEventListener("change", function (e) {
-    var picked = Array.prototype.slice.call(e.target.files || []).filter(function (f) { return /^image\//.test(f.type); });
-    e.target.value = "";
+  function addPhotos(picked) {
     var room = MAX_PHOTOS - photos.length;
     if (picked.length > room) UI.toast("Up to " + MAX_PHOTOS + " photos. The first " + MAX_PHOTOS + " were kept.");
-    Promise.all(picked.slice(0, Math.max(0, room)).map(function (file) {
+    return Promise.all(picked.slice(0, Math.max(0, room)).map(function (file) {
       return thumbnail(file).then(function (thumb) { return thumb ? { file: file, thumb: thumb } : null; });
     })).then(function (added) {
       photos = photos.concat(added.filter(Boolean));
       renderThumbs();
     });
+  }
+
+  $("#photo-input").addEventListener("change", function (e) {
+    var picked = Array.prototype.slice.call(e.target.files || []).filter(function (f) { return /^image\//.test(f.type); });
+    e.target.value = "";
+    addPhotos(picked);
   });
 
   $("#thumbs").addEventListener("click", function (e) {
@@ -307,5 +311,5 @@ var Estimate = (function () {
   }
 
   render();
-  return { pickJob: pickJob, setPaint: setPaint };
+  return { pickJob: pickJob, setPaint: setPaint, addPhotos: addPhotos };
 })();

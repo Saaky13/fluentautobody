@@ -159,6 +159,57 @@
   </div>
 </div>
 
+<!-- ============================ TRY IT ON YOUR CAR ============================ -->
+<section class="sec dark tryon" id="tryon" hidden>
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="tape">Try it on your car</p>
+        <h2>See your car in its next color.</h2>
+      </div>
+      <div class="sec-side">
+        <p>Add a photo of your car, pick a color and a finish, and AI repaints your actual car. Like it? Send it straight over with your estimate.</p>
+      </div>
+    </div>
+
+    <div class="ty" id="ty" data-state="empty">
+      <div class="ty-view" id="ty-view">
+        <div class="ty-stage" id="ty-stage">
+          <img class="ty-img" id="ty-before" alt="Your car photo">
+          <img class="ty-img" id="ty-after" alt="" crossorigin="anonymous">
+          <label class="ty-drop" id="ty-drop">
+            <input type="file" id="ty-file" accept="image/*">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="38" height="28" rx="3"/><path d="M17 12l3-5h8l3 5"/><circle cx="24" cy="26" r="8"/></svg>
+            <b>Add a photo of your car</b>
+            <span>A side or three-quarter view in daylight, with the whole car in frame, works best.</span>
+            <span class="btn btn-primary">Choose a photo</span>
+          </label>
+          <div class="ty-busy" role="status"><i></i><span id="ty-busy-text"></span></div>
+          <div class="ty-split" id="ty-split">
+            <button type="button" role="slider" aria-label="Compare with the original photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Before</span></button>
+          </div>
+        </div>
+        <div class="ty-coats" id="ty-coats" role="group" aria-label="Colors you have tried" hidden></div>
+      </div>
+
+      <div class="ty-panel">
+        <p class="ty-label">Color</p>
+        <div class="swatches" id="ty-swatches" role="group" aria-label="Paint colors"></div>
+        <p class="ty-label">Finish</p>
+        <div class="finishes" id="ty-finishes" role="group" aria-label="Paint finish"></div>
+        <p class="swatch-now"><span id="ty-name"></span><span class="mono" id="ty-code"></span></p>
+        <div class="ty-actions">
+          <button class="btn btn-primary" id="ty-go" type="button" disabled>Paint my car</button>
+          <button class="btn btn-primary" id="ty-use" type="button" hidden>Send this with my estimate</button>
+          <button class="btn btn-line" id="ty-save" type="button" hidden>Save the picture</button>
+          <label class="btn btn-line" id="ty-new" for="ty-file" hidden>Try another photo</label>
+        </div>
+        <p class="ty-fine">AI makes this preview, so small details can change and real paint will look a little different. Your photo is sent to an AI image service to make it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ THE WORK ============================ -->
 <section class="sec paper" id="work">
   <div class="wrap">
@@ -475,6 +526,7 @@
 <script src="assets/js/hero.js"></script>
 <script src="assets/js/estimate.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/tryon.js"></script>
 <script type="importmap">{ "imports": { "three": "./assets/vendor/three/build/three.module.min.js" } }</script>
 <script type="module" src="assets/js/booth.js"></script>
 </body>
